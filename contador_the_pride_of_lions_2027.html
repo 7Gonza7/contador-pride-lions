@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Cuenta regresiva 2027 | The Pride Of Lions</title>
+<style>
+:root{color-scheme:dark;--gold:#d8ad48;--gold2:#f5dc91;--bg:#080808}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#29200c 0%,#100e09 38%,#050505 78%);color:#f8f2df;font-family:Arial,Helvetica,sans-serif;padding:24px}
+main{width:min(900px,100%);text-align:center;border:1px solid #80652d;border-radius:24px;padding:clamp(28px,6vw,64px) 20px;background:linear-gradient(145deg,rgba(28,24,15,.96),rgba(5,5,5,.98));box-shadow:0 0 70px #b58a3022,inset 0 0 35px #d8ad480c}
+.crown{font-size:clamp(38px,7vw,64px);margin-bottom:10px}
+.kicker{letter-spacing:.32em;text-transform:uppercase;color:var(--gold2);font-size:12px;font-weight:bold}
+h1{font-family:Georgia,serif;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:14px 0;color:var(--gold2);text-shadow:0 2px 24px #d8ad4840}
+.sub{color:#c8bea5;margin:0 auto 34px;max-width:560px;line-height:1.6}
+.timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.unit{padding:22px 8px 18px;border:1px solid #715a2c;border-radius:16px;background:linear-gradient(180deg,#211b0e,#0b0a08)}
+.value{font-variant-numeric:tabular-nums;font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:-.04em;color:#fff4d2}
+.label{margin-top:8px;color:var(--gold);font-size:11px;letter-spacing:.18em;font-weight:bold}
+.millis{margin:24px auto 0;color:var(--gold2);font-size:clamp(18px,4vw,30px);font-weight:bold;font-variant-numeric:tabular-nums}
+.millis span{color:#b9aa83;font-size:12px;letter-spacing:.18em;margin-left:8px}
+footer{margin-top:34px;color:#9e916f;font-size:12px;letter-spacing:.22em}
+.line{width:100px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto}
+@media(max-width:560px){.timer{grid-template-columns:repeat(2,minmax(0,1fr))}.unit{padding:18px 6px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="crown">♛</div>
+  <div class="kicker">The Pride Of Lions presenta</div>
+  <h1>¡Bienvenido 2027!</h1>
+  <p class="sub">La cuenta regresiva para un nuevo año ya comenzó.<br>Que ruja el orgullo. 🦁</p>
+  <section class="timer" aria-live="off">
+    <div class="unit"><div class="value" id="days">000</div><div class="label">DÍAS</div></div>
+    <div class="unit"><div class="value" id="hours">00</div><div class="label">HORAS</div></div>
+    <div class="unit"><div class="value" id="minutes">00</div><div class="label">MINUTOS</div></div>
+    <div class="unit"><div class="value" id="seconds">00</div><div class="label">SEGUNDOS</div></div>
+  </section>
+  <div class="millis" id="millis">000 <span>MILISEGUNDOS</span></div>
+  <div class="line"></div>
+  <footer>♛ THE PRIDE OF LIONS · CHILE ♛</footer>
+</main>
+<script>
+const target = new Date("2027-01-01T00:00:00-03:00").getTime();
+const $ = id => document.getElementById(id);
+function update(){
+  let diff = Math.max(0, target - Date.now());
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hours = Math.floor(diff / 3600000); diff %= 3600000;
+  const minutes = Math.floor(diff / 60000); diff %= 60000;
+  const seconds = Math.floor(diff / 1000);
+  const ms = diff % 1000;
+  $("days").textContent = String(days).padStart(3,"0");
+  $("hours").textContent = String(hours).padStart(2,"0");
+  $("minutes").textContent = String(minutes).padStart(2,"0");
+  $("seconds").textContent = String(seconds).padStart(2,"0");
+  $("millis").firstChild.textContent = String(ms).padStart(3,"0") + " ";
+  if(target-Date.now()<=0){
+    document.querySelector("h1").textContent="¡FELIZ AÑO NUEVO 2027!";
+    document.querySelector(".sub").textContent="¡Que sea un año legendario para The Pride Of Lions!";
+  }
+}
+update(); setInterval(update, 37);
+</script>
+</body>
+</html>
